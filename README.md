@@ -55,3 +55,11 @@ The server listens at `http://127.0.0.1:8788`.
 agy mcp add --type stdio agy-memory "$(command -v node)" "$PWD/memory-mcp.mjs"
 agy mcp list
 ```
+
+## CLI & Tests
+
+```bash
+npm run memory:cli -- stats
+npm run memory:cli -- search "query"
+npm run check && npm test
+```

@@ -8,7 +8,9 @@
   "scripts": {
     "start": "node server.mjs",
     "memory:mcp": "node memory-mcp.mjs",
-    "check": "node --check load-env.mjs && node --check server.mjs && node --check memory-store.mjs && node --check memory-mcp.mjs"
+    "memory:cli": "node memory-cli.mjs",
+    "check": "node --check load-env.mjs && node --check server.mjs && node --check memory-store.mjs && node --check memory-mcp.mjs && node --check memory-cli.mjs",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22.5.0"

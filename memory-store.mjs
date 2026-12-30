@@ -54,7 +54,7 @@ const getConversationHistory = db.prepare(`
   ORDER BY timestamp DESC LIMIT ?
 `);
 const getContextBefore = db.prepare(`
-  SELECT * FROM messages WHERE conversation_id = ? AND timestamp <= ?
+  SELECT * FROM messages WHERE conversation_id = ? AND timestamp < ?
   ORDER BY timestamp DESC LIMIT ?
 `);
 const getContextAfter = db.prepare(`
@@ -217,4 +217,8 @@ export function listMemoryDates({ limit = 60 } = {}) {
 
 export function memoryStats() {
   return { root: MEMORY_ROOT, database: DB_PATH, total_messages: db.prepare("SELECT COUNT(*) AS count FROM messages").get().count, total_conversations: db.prepare("SELECT COUNT(DISTINCT conversation_id) AS count FROM messages").get().count };
+}
+
+export function closeMemoryDb() {
+  db.close();
 }
